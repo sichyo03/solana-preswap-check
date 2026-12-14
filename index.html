@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PreSwap Check — the 5-second pause before you swap</title>
+<meta name="description" content="Paste a Solana token address. Get a plain-language traffic-light verdict before you swap. No wallet, no signup.">
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#131a22; --panel2:#0f151d; --line:#22303f;
+    --text:#eef4f8; --muted:#93a7b8; --accent:#35d0a5;
+    --ok:#2ecc71; --careful:#f5b83d; --risk:#ff5a5a; --unknown:#9aa7b4;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:radial-gradient(900px 500px at 50% -10%,#16302a 0%,var(--bg) 55%);
+       color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:680px;margin:0 auto;padding:28px 18px 56px}
+  header{text-align:center;margin:18px 0 8px}
+  .logo{font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-size:clamp(30px,7vw,44px);line-height:1.12;margin:10px 0 8px}
+  .tag{color:var(--muted);margin:0 auto;max-width:480px}
+  .lights{display:flex;gap:8px;justify-content:center;margin:20px 0 4px}
+  .lights span{width:16px;height:16px;border-radius:50%;opacity:.28}
+  .lights .r{background:var(--risk)} .lights .y{background:var(--careful)} .lights .g{background:var(--ok)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:18px}
+  label{font-weight:650;display:block;margin-bottom:8px}
+  .row{display:flex;gap:10px}
+  input[type=text]{flex:1;min-width:0;background:var(--panel2);border:1px solid var(--line);color:var(--text);
+    border-radius:12px;padding:14px;font-size:15px;outline:none}
+  input[type=text]:focus{border-color:var(--accent)}
+  button{cursor:pointer;border:0;border-radius:12px;padding:14px 18px;font-size:15px;font-weight:700;
+    background:var(--accent);color:#06231a}
+  button:active{transform:translateY(1px)}
+  button.ghost{background:transparent;color:var(--text);border:1px solid var(--line);font-weight:600}
+  button:disabled{opacity:.55;cursor:wait}
+  .hint{color:var(--muted);font-size:13.5px;margin:10px 2px 0}
+  .examples{display:grid;gap:10px;margin-top:14px}
+  @media(min-width:560px){.examples{grid-template-columns:1fr 1fr 1fr}}
+  .example{text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--text);
+    border-radius:14px;padding:14px;font-weight:400}
+  .example:hover{border-color:var(--accent)}
+  .example .lab{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .example .sym{font-size:19px;font-weight:800;margin:3px 0}
+  .example .blurb{font-size:13px;color:var(--muted)}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+  .dot.ok{background:var(--ok)} .dot.careful{background:var(--careful)}
+  .dot.risk{background:var(--risk)} .dot.unknown{background:var(--unknown)}
+  .error{display:none;background:#2a1416;border:1px solid #5c2328;color:#ffb4b4;
+    border-radius:14px;padding:14px 16px;margin-top:16px}
+  /* result */
+  #result{display:none}
+  .verdict-band{border-radius:14px;padding:20px;text-align:center;border:1px solid var(--line)}
+  .verdict-band.ok{background:linear-gradient(180deg,#0e2c1e,#0c2118)}
+  .verdict-band.careful{background:linear-gradient(180deg,#33270d,#241b09)}
+  .verdict-band.risk{background:linear-gradient(180deg,#331114,#230c0e)}
+  .verdict-band.unknown{background:linear-gradient(180deg,#1d242c,#151b22)}
+  .verdict-emoji{font-size:44px;line-height:1}
+  .verdict-label{font-size:34px;font-weight:850;margin:6px 0 2px}
+  .token-name{color:var(--muted);font-size:17px}
+  .token-name b{color:var(--text)}
+  .mint-line{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:var(--muted);
+    word-break:break-all;margin-top:8px}
+  .badge{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;
+    padding:2px 10px;color:var(--muted);margin-top:10px}
+  h2{font-size:19px;margin:22px 0 10px}
+  .reason{display:flex;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+  .reason:first-of-type{border-top:0}
+  .reason .ic{font-size:20px;line-height:1.3}
+  .reason b{display:block}
+  .reason p{margin:2px 0 0;color:var(--muted);font-size:14.5px}
+  .evidence{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(min-width:560px){.evidence{grid-template-columns:1fr 1fr 1fr}}
+  .stat{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .stat .k{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .stat .v{font-size:19px;font-weight:800;margin-top:2px;word-break:break-word}
+  .stat .s{font-size:12.5px;color:var(--muted)}
+  .translator{background:var(--panel2);border:1px dashed var(--line);border-radius:14px;padding:14px 16px;margin-top:12px}
+  .bar{height:10px;background:#1c2836;border-radius:999px;overflow:hidden;margin:10px 0 6px}
+  .bar i{display:block;height:100%;background:var(--accent);border-radius:999px;min-width:3px}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .actions button{flex:1;min-width:150px}
+  details{margin-top:18px}
+  summary{cursor:pointer;font-weight:700;padding:6px 0}
+  details .body{color:var(--muted);font-size:14.5px}
+  details li{margin:6px 0}
+  .checkline{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+  .checkline:first-child{border-top:0}
+  /* history */
+  #history-card{display:none}
+  .hist{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+  .hist:first-of-type{border-top:0}
+  .hist .meta{flex:1;min-width:0}
+  .hist .meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hist .meta span{color:var(--muted);font-size:12.5px}
+  .hist button{padding:8px 12px;font-size:13px}
+  footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:34px}
+  footer a{color:var(--accent)}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);
+    background:#e8f6f1;color:#06231a;font-weight:700;border-radius:999px;padding:11px 20px;
+    transition:transform .25s;z-index:9;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">PreSwap Check</div>
+    <h1>The 5-second pause<br>before you swap</h1>
+    <p class="tag">Someone just dropped a Solana token in the chat. Before you ape in,
+      paste it here and get a plain-language traffic light. No wallet. No signup.</p>
+    <div class="lights" aria-hidden="true"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+  </header>
+
+  <section class="card">
+    <label for="mint">Paste a token mint — or any link that contains it</label>
+    <div class="row">
+      <input id="mint" type="text" inputmode="text" autocomplete="off" spellcheck="false"
+             placeholder="e.g. DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">
+      <button id="check-btn">Check</button>
+    </div>
+    <p class="hint">Jupiter, Solscan and pump.fun links work too — any link that contains the mint address, we pull it out for you.
+      <span id="mode-note"></span></p>
+    <div class="examples" id="examples" aria-label="Try an example"></div>
+    <div class="error" id="error" role="alert"></div>
+  </section>
+
+  <section class="card" id="result" aria-live="polite"></section>
+
+  <section class="card" id="history-card">
+    <h2 style="margin-top:0">Your recent checks</h2>
+    <div id="history"></div>
+    <button class="ghost" id="clear-history" style="margin-top:12px">Clear history</button>
+  </section>
+
+  <section class="card">
+    <details>
+      <summary>How we decided — and what we don't check</summary>
+      <div class="body">
+        <p>Every verdict comes from the same published rules, applied to live
+           <a href="https://www.coingecko.com/en/api" style="color:var(--accent)">CoinGecko Onchain</a> data
+           (token, pools and holder/security info). No numeric safety score — a score pretends to know more than it does.</p>
+        <p><b style="color:var(--risk)">🔴 High risk</b> if any of these is true:</p>
+        <ul>
+          <li>Freeze authority is still active — someone can stop your wallet from selling.</li>
+          <li>The main pool holds under $5,000 — there is barely an exit.</li>
+          <li>The top 10 wallets hold over 50% of supply.</li>
+        </ul>
+        <p><b style="color:var(--careful)">🟡 Be careful</b> if any of these is true:</p>
+        <ul>
+          <li>Oldest pool is under 7 days old, or mint authority is still active.</li>
+          <li>Main pool holds $5,000–$50,000, or top 10 wallets hold 30–50%.</li>
+          <li>Fully-diluted value is over 50× the money in the main pool, or 24h volume is under $1,000.</li>
+          <li>Anything we need is not indexed yet — unknown never counts as a pass.</li>
+        </ul>
+        <p><b style="color:var(--ok)">🟢 Looks OK</b> only when every check passes. It means
+           “the basic checks we can see line up” — it never means “safe to buy”.</p>
+        <p><b>What we don't check:</b> whether the team is honest, whether the contract has hidden
+           sell taxes or honeypot logic beyond CoinGecko's flags, social hype, or whether the price
+           is a good deal. Top-10 concentration can include exchange and pool wallets. Liquidity can
+           be pulled after you check. This is a pause, not a guarantee — and not financial advice.</p>
+      </div>
+    </details>
+  </section>
+
+  <footer>
+    Data by <a href="https://www.coingecko.com">CoinGecko</a> Onchain API ·
+    Built for the CoinGecko “Long Tail” hackathon (Consumer Apps) ·
+    Not financial advice.
+  </footer>
+</div>
+<div class="toast" id="toast">Copied</div>
+<canvas id="share-canvas" width="1200" height="630" style="display:none"></canvas>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const ICONS = {ok:"🟢", careful:"🟡", risk:"🔴", unknown:"⚪"};
+let current = null;
+let examplesByMint = {};
+
+function esc(s){
+  return String(s ?? "").replace(/[&<>"']/g, (c) =>
+    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function money(v){
+  if (v === null || v === undefined) return "unknown";
+  if (v >= 1e6) return "$" + (v/1e6).toFixed(2) + "M";
+  if (v >= 1e3) return "$" + (v/1e3).toFixed(1) + "k";
+  if (v >= 1) return "$" + Math.round(v).toLocaleString("en-US");
+  return "$" + v.toFixed(4);
+}
+function ageText(days){
+  if (days === null || days === undefined) return "unknown";
+  if (days < 1) return "about " + Math.max(1, Math.round(days*24)) + "h old";
+  if (days < 30) return Math.round(days) + " days old";
+  if (days < 365) return "about " + Math.round(days/30) + " months old";
+  return "about " + (days/365).toFixed(1) + " years old";
+}
+function shortMint(m){ return m.length > 14 ? m.slice(0,6) + "…" + m.slice(-6) : m; }
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2200);
+}
+function showError(msg){
+  const e = $("error"); e.textContent = msg; e.style.display = "block";
+}
+function hideError(){ $("error").style.display = "none"; }
+
+/* ---------- examples ---------- */
+async function loadExamples(){
+  try{
+    const res = await fetch("/api/examples");
+    const data = await res.json();
+    if (data.mode === "demo"){
+      $("mode-note").textContent =
+        "This copy runs in demo mode on real CoinGecko snapshots captured " +
+        new Date(data.fetched_at).toLocaleString() + " — the examples below work with no API key.";
+    }
+    $("examples").innerHTML = data.examples.map((ex) => {
+      examplesByMint[ex.mint] = ex;
+      return `<button class="example" data-mint="${esc(ex.mint)}">
+        <span class="lab">${esc(ex.example.label)}</span>
+        <div class="sym"><span class="dot ${esc(ex.verdict)}"></span>${esc(ex.facts.symbol || "?")}</div>
+        <div class="blurb">${esc(ex.example.blurb)}</div>
+      </button>`;
+    }).join("");
+    document.querySelectorAll(".example").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        $("mint").value = btn.dataset.mint;
+        check(btn.dataset.mint);
+      }));
+  }catch(_){ /* examples are a bonus; the checker still works */ }
+}
+
+/* ---------- checking ---------- */
+async function check(raw){
+  hideError();
+  if (!/[1-9A-HJ-NP-Za-km-z]{32,44}/.test(raw)){
+    showError("That does not look like a Solana token address. Paste the mint address, or a link that contains it.");
+    return;
+  }
+  const btn = $("check-btn");
+  btn.disabled = true; btn.textContent = "Checking…";
+  try{
+    const res = await fetch("/api/check?mint=" + encodeURIComponent(raw));
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Something went wrong.");
+    render(data);
+    saveHistory(data);
+  }catch(err){
+    showError(err.message);
+  }finally{
+    btn.disabled = false; btn.textContent = "Check";
+  }
+}
+
+function stat(k, v, s){
+  return `<div class="stat"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div>` +
+         (s ? `<div class="s">${esc(s)}</div>` : "") + "</div>";
+}
+
+function render(data){
+  current = data;
+  const f = data.facts || {};
+  const name = f.name || "Unknown token";
+  const symbol = f.symbol || "?";
+  const checked = new Date(data.checked_at).toLocaleString();
+  const source = data.source === "coingecko-live"
+    ? "Live CoinGecko data" : "Demo snapshot (real CoinGecko data, captured earlier)";
+
+  let evidence = "";
+  if (f.main_pool){
+    const pct = f.buy100_pct_of_pool;
+    evidence = `
+      <h2>The numbers behind it</h2>
+      <div class="evidence">
+        ${stat("Main pool", money(f.main_pool.reserve_usd), f.main_pool.name || "")}
+        ${stat("Total reserve", money(f.total_reserve_usd), "CoinGecko-reported · " + f.pool_count + " pool(s) seen")}
+        ${stat("Oldest pool", ageText(f.pool_age_days), "")}
+        ${stat("Top-10 holders", f.top10_pct != null ? f.top10_pct.toFixed(1) + "%" : "not indexed",
+               f.holder_count ? f.holder_count.toLocaleString("en-US") + " holders" : "")}
+        ${stat("24h volume", money(f.volume_h24), "")}
+        ${stat("Fully-diluted value", money(f.fdv_usd),
+               f.fdv_to_liquidity != null ? f.fdv_to_liquidity.toFixed(1) + "× main pool" : "")}
+        ${stat("Freeze authority", f.freeze_authority === "no" ? "Renounced ✓"
+               : f.freeze_authority ? "ACTIVE ⚠" : "not indexed", "")}
+        ${stat("Mint authority", f.mint_authority === "no" ? "Renounced ✓"
+               : f.mint_authority ? "Still active" : "not indexed", "")}
+        ${stat("Price", money(f.price_usd), "")}
+      </div>
+      ${pct != null ? `<div class="translator">
+        <b>What a $100 buy really means:</b> it is <b>${pct.toFixed(2)}%</b> of the entire main pool.
+        ${pct >= 1 ? "That is a big splash in a small pond — your own buy pushes the price up, and selling pushes it back down."
+                   : "A small drop in this pool, so your trade alone should not move the price much."}
+        <div class="bar"><i style="width:${Math.min(100, Math.max(0.6, pct))}%"></i></div>
+        <span style="color:var(--muted);font-size:13px">Bar shows $100 as a share of the main pool (capped at 100%).</span>
+      </div>` : ""}`;
+  }
+
+  const allChecks = (data.checks || []).map((c) =>
+    `<div class="checkline"><span>${ICONS[c.level]}</span><span><b>${esc(c.title)}.</b>
+     <span style="color:var(--muted)">${esc(c.detail)}</span></span></div>`).join("");
+
+  $("result").innerHTML = `
+    <div class="verdict-band ${esc(data.verdict)}">
+      <div class="verdict-emoji">${ICONS[data.verdict]}</div>
+      <div class="verdict-label">${esc(data.verdict_label)}</div>
+      <div class="token-name"><b>${esc(name)}</b> (${esc(symbol)})</div>
+      <div class="mint-line">${esc(data.mint)}</div>
+      <span class="badge">${esc(source)} · checked ${esc(checked)}</span>
+    </div>
+    <h2>Three reasons</h2>
+    ${data.reasons.map((r) => `
+      <div class="reason"><div class="ic">${ICONS[r.level]}</div>
+        <div><b>${esc(r.title)}</b><p>${esc(r.detail)}</p></div></div>`).join("")}
+    ${evidence}
+    <div class="actions">
+      <button id="copy-btn">Copy summary</button>
+      <button id="png-btn" class="ghost">Download share card (PNG)</button>
+    </div>
+    <details><summary>See every check</summary><div class="body" style="margin-top:8px">${allChecks}</div></details>
+    <p class="hint" style="margin-top:14px">Green means the basic checks line up — never “safe to buy”.
+       Data by CoinGecko. Not financial advice.</p>`;
+  $("result").style.display = "block";
+  $("copy-btn").addEventListener("click", copySummary);
+  $("png-btn").addEventListener("click", downloadCard);
+  $("result").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function summaryText(data){
+  const f = data.facts || {};
+  const lines = [
+    `${ICONS[data.verdict]} PreSwap Check: ${data.verdict_label} — ${f.name || "Unknown"} (${f.symbol || "?"})`,
+    ...data.reasons.map((r) => `${ICONS[r.level]} ${r.title}`),
+  ];
+  if (f.main_pool){
+    lines.push(`Main pool ${money(f.main_pool.reserve_usd)} · oldest pool ${ageText(f.pool_age_days)}` +
+      ` · top-10 ${f.top10_pct != null ? f.top10_pct.toFixed(1) + "%" : "not indexed"}` +
+      ` · $100 = ${f.buy100_pct_of_pool != null ? f.buy100_pct_of_pool.toFixed(2) : "?"}% of pool`);
+  }
+  lines.push(`Mint: ${data.mint}`);
+  lines.push("Checked with PreSwap Check · data by CoinGecko · not financial advice");
+  return lines.join("\n");
+}
+
+async function copySummary(){
+  if (!current) return;
+  try{
+    await navigator.clipboard.writeText(summaryText(current));
+    toast("Summary copied — paste it in Telegram or X");
+  }catch(_){
+    toast("Copy failed — your browser blocked it");
+  }
+}
+
+/* ---------- share card (1200×630 canvas) ---------- */
+function downloadCard(){
+  if (!current) return;
+  const data = current, f = data.facts || {};
+  const cv = $("share-canvas"), ctx = cv.getContext("2d");
+  const colors = {ok:"#2ecc71", careful:"#f5b83d", risk:"#ff5a5a", unknown:"#9aa7b4"};
+  ctx.fillStyle = "#0b0f14"; ctx.fillRect(0,0,1200,630);
+  ctx.fillStyle = colors[data.verdict]; ctx.fillRect(0,0,1200,14);
+  ctx.fillStyle = "#35d0a5"; ctx.font = "700 30px sans-serif";
+  ctx.fillText("P R E S W A P   C H E C K", 64, 84);
+  ctx.font = "84px sans-serif";
+  ctx.fillText(ICONS[data.verdict], 60, 210);
+  ctx.fillStyle = "#eef4f8"; ctx.font = "850 76px sans-serif";
+  ctx.fillText(data.verdict_label, 180, 205);
+  ctx.fillStyle = "#93a7b8"; ctx.font = "400 36px sans-serif";
+  ctx.fillText(`${f.name || "Unknown token"} (${f.symbol || "?"})`, 64, 272);
+  ctx.font = "400 30px sans-serif"; ctx.fillStyle = "#eef4f8";
+  data.reasons.slice(0,3).forEach((r, i) => {
+    ctx.fillText(`${ICONS[r.level]}  ${r.title}`, 64, 348 + i*52);
+  });
+  ctx.fillStyle = "#93a7b8"; ctx.font = "400 25px monospace";
+  ctx.fillText(shortMint(data.mint) + "  ·  data by CoinGecko  ·  not financial advice", 64, 566);
+  const a = document.createElement("a");
+  a.download = `preswap-${(f.symbol || "token").toLowerCase()}.png`;
+  a.href = cv.toDataURL("image/png");
+  a.click();
+  toast("Share card downloaded");
+}
+
+/* ---------- history (localStorage) ---------- */
+const HISTORY_KEY = "preswap-history-v1";
+function loadHistory(){
+  try{ return JSON.parse(localStorage.getItem(HISTORY_KEY)) || []; }
+  catch(_){ return []; }
+}
+function saveHistory(data){
+  const f = data.facts || {};
+  const entry = {mint:data.mint, name:f.name || "Unknown", symbol:f.symbol || "?",
+                 verdict:data.verdict, label:data.verdict_label, at:Date.now()};
+  const list = [entry, ...loadHistory().filter((h) => h.mint !== data.mint)].slice(0, 8);
+  localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
+  renderHistory();
+}
+function renderHistory(){
+  const list = loadHistory();
+  $("history-card").style.display = list.length ? "block" : "none";
+  $("history").innerHTML = list.map((h) => `
+    <div class="hist">
+      <span class="dot ${esc(h.verdict)}"></span>
+      <div class="meta"><b>${esc(h.name)} (${esc(h.symbol)}) — ${esc(h.label)}</b>
+        <span>${esc(shortMint(h.mint))} · ${new Date(h.at).toLocaleString()}</span></div>
+      <button class="ghost" data-recheck="${esc(h.mint)}">Re-check</button>
+    </div>`).join("");
+  document.querySelectorAll("[data-recheck]").forEach((btn) =>
+    btn.addEventListener("click", () => { $("mint").value = btn.dataset.recheck; check(btn.dataset.recheck); }));
+}
+
+/* ---------- wire up ---------- */
+$("check-btn").addEventListener("click", () => {
+  const raw = $("mint").value.trim();
+  if (!raw){ showError("Paste a token mint address first — or tap one of the examples."); return; }
+  check(raw);
+});
+$("mint").addEventListener("keydown", (e) => { if (e.key === "Enter") $("check-btn").click(); });
+$("clear-history").addEventListener("click", () => {
+  localStorage.removeItem(HISTORY_KEY); renderHistory();
+});
+loadExamples();
+renderHistory();
+</script>
+</body>
+</html>
