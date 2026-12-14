@@ -1,0 +1,410 @@
+{
+ "source": "CoinGecko Onchain API (pro-api.coingecko.com/api/v3), captured live for offline demo",
+ "fetched_at": "2026-12-14T03:05:16Z",
+ "examples": [
+  {
+   "id": "bonk",
+   "label": "Established meme",
+   "blurb": "BONK \u2014 famous since 2022. Fame is not a pass.",
+   "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "fetched_at": "2026-12-14T03:05:16Z",
+   "token": {
+    "data": {
+     "id": "solana_DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+     "type": "token",
+     "attributes": {
+      "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "name": "Bonk",
+      "symbol": "Bonk",
+      "decimals": 5,
+      "image_url": "https://coin-images.coingecko.com/coins/images/28600/large/bonk.jpg?1696527587",
+      "coingecko_coin_id": "bonk",
+      "price_usd": "0.000001898044454",
+      "fdv_usd": "167017004.622592",
+      "market_cap_usd": "167017004.620239",
+      "total_reserve_in_usd": "1254117.37838630381856201620445537468185675620864833264064222158768546667951603591566088398640539766736102256677688529329245849396059648534626828",
+      "volume_usd": {
+       "h24": "155816.02051241"
+      }
+     }
+    }
+   },
+   "pools": {
+    "data": [
+     {
+      "id": "solana_5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+      "type": "pool",
+      "attributes": {
+       "address": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+       "name": "Bonk / SOL",
+       "reserve_in_usd": "182236.7334",
+       "pool_created_at": "2026-05-01T00:00:04Z",
+       "volume_usd": {
+        "h24": "67667.8249769991"
+       },
+       "fdv_usd": "167186557.167152"
+      }
+     },
+     {
+      "id": "solana_31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777",
+      "type": "pool",
+      "attributes": {
+       "address": "31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777",
+       "name": "Bonk / USDC",
+       "reserve_in_usd": "146464.9377",
+       "pool_created_at": "2026-05-01T01:08:20Z",
+       "volume_usd": {
+        "h24": "34473.8492838546"
+       },
+       "fdv_usd": "166939897.483645"
+      }
+     },
+     {
+      "id": "solana_BqnpCdDLPV2pFdAaLnVidmn3G93RP2p5oRdGEY2sJGez",
+      "type": "pool",
+      "attributes": {
+       "address": "BqnpCdDLPV2pFdAaLnVidmn3G93RP2p5oRdGEY2sJGez",
+       "name": "Bonk / SOL",
+       "reserve_in_usd": "78702.1888",
+       "pool_created_at": "2023-07-05T14:39:01Z",
+       "volume_usd": {
+        "h24": "9.0783848165"
+       },
+       "fdv_usd": "165910934.129689"
+      }
+     },
+     {
+      "id": "solana_5Dp922oSaj9rdLHTxZzq1B7QV7KmwY7U7K1JNCRhc45J",
+      "type": "pool",
+      "attributes": {
+       "address": "5Dp922oSaj9rdLHTxZzq1B7QV7KmwY7U7K1JNCRhc45J",
+       "name": "Bonk / USDC",
+       "reserve_in_usd": "57418.2702",
+       "pool_created_at": "2026-06-16T19:28:58Z",
+       "volume_usd": {
+        "h24": "43005.2957208863"
+       },
+       "fdv_usd": "166822459.649104"
+      }
+     },
+     {
+      "id": "solana_3ne4mWqdYuNiYrYZC9TrA3FcfuFdErghH97vNPbjicr1",
+      "type": "pool",
+      "attributes": {
+       "address": "3ne4mWqdYuNiYrYZC9TrA3FcfuFdErghH97vNPbjicr1",
+       "name": "Bonk / SOL",
+       "reserve_in_usd": "45229.0234",
+       "pool_created_at": "2023-07-05T14:33:04Z",
+       "volume_usd": {
+        "h24": "1998.7627268365"
+       },
+       "fdv_usd": "166289085.561924"
+      }
+     },
+     {
+      "id": "solana_8QaXeHBrShJTdtN1rWCccBxpSVvKksQ2PCu5nufb2zbk",
+      "type": "pool",
+      "attributes": {
+       "address": "8QaXeHBrShJTdtN1rWCccBxpSVvKksQ2PCu5nufb2zbk",
+       "name": "Bonk / USDC",
+       "reserve_in_usd": "29977.5341",
+       "pool_created_at": "2023-07-05T14:33:05Z",
+       "volume_usd": {
+        "h24": "344.2743520181"
+       },
+       "fdv_usd": "167385518.157697"
+      }
+     },
+     {
+      "id": "solana_G7mw1d83ismcQJKkzt62Ug4noXCjVhu3eV7U5EMgge6Z",
+      "type": "pool",
+      "attributes": {
+       "address": "G7mw1d83ismcQJKkzt62Ug4noXCjVhu3eV7U5EMgge6Z",
+       "name": "Bonk / USDC",
+       "reserve_in_usd": "19101.0305",
+       "pool_created_at": "2023-01-05T08:16:55Z",
+       "volume_usd": {
+        "h24": "429.7244473672"
+       },
+       "fdv_usd": "167170460.466372"
+      }
+     },
+     {
+      "id": "solana_GtKKKs3yaPdHbQd2aZS4SfWhy8zQ988BJGnKNndLxYsN",
+      "type": "pool",
+      "attributes": {
+       "address": "GtKKKs3yaPdHbQd2aZS4SfWhy8zQ988BJGnKNndLxYsN",
+       "name": "Bonk / SOL 0.25%",
+       "reserve_in_usd": "18816.91",
+       "pool_created_at": "2024-02-08T02:04:35Z",
+       "volume_usd": {
+        "h24": "438.8060259729"
+       },
+       "fdv_usd": "167675228.765697"
+      }
+     }
+    ]
+   },
+   "info": {
+    "data": {
+     "id": "solana_DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+     "type": "token_info",
+     "attributes": {
+      "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "name": "Bonk",
+      "symbol": "Bonk",
+      "image_url": "https://coin-images.coingecko.com/coins/images/28600/large/bonk.jpg?1696527587",
+      "coingecko_coin_id": "bonk",
+      "mint_authority": "no",
+      "freeze_authority": "no",
+      "holders": {
+       "count": 1015300,
+       "distribution_percentage": {
+        "top_10": "40.3601",
+        "11_20": "9.8123",
+        "21_40": "11.681",
+        "rest": "38.1466"
+       },
+       "last_updated": "2026-12-14T03:03:02Z"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "job",
+   "label": "Mid-size, active",
+   "blurb": "JOB (DogWifJob) \u2014 smaller, but the basic checks line up.",
+   "mint": "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump",
+   "fetched_at": "2026-12-14T03:05:16Z",
+   "token": {
+    "data": {
+     "id": "solana_9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump",
+     "type": "token",
+     "attributes": {
+      "address": "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump",
+      "name": "DogWifJob",
+      "symbol": "JOB",
+      "decimals": 6,
+      "image_url": "https://coin-images.coingecko.com/coins/images/102179816/large/dogwifjob.jpg?1793164905",
+      "coingecko_coin_id": "dogwifjob",
+      "price_usd": "0.001892208966",
+      "fdv_usd": "1843176.42260995",
+      "market_cap_usd": "1843203.72813671",
+      "total_reserve_in_usd": "85793.79333857796557579468803",
+      "volume_usd": {
+       "h24": "1136332.00074989"
+      }
+     }
+    }
+   },
+   "pools": {
+    "data": [
+     {
+      "id": "solana_HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8",
+      "type": "pool",
+      "attributes": {
+       "address": "HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8",
+       "name": "JOB / SOL",
+       "reserve_in_usd": "158882.757",
+       "pool_created_at": "2026-10-27T19:13:28Z",
+       "volume_usd": {
+        "h24": "1136327.18375899"
+       },
+       "fdv_usd": "1843505.45385733"
+      }
+     },
+     {
+      "id": "solana_Agr13Ffh1nMD4Bs8h65R71ZsCD9F8fbWKPVSBp6Wfmxi",
+      "type": "pool",
+      "attributes": {
+       "address": "Agr13Ffh1nMD4Bs8h65R71ZsCD9F8fbWKPVSBp6Wfmxi",
+       "name": "Fapcoin / JOB",
+       "reserve_in_usd": "11914.96",
+       "pool_created_at": "2026-12-03T19:18:01Z",
+       "volume_usd": {
+        "h24": "0.0"
+       },
+       "fdv_usd": "5845700.83788973"
+      }
+     },
+     {
+      "id": "solana_6rWq9TXFEZsdLAFd5ePBw7q4LwVQvJkK6AkfAskixacA",
+      "type": "pool",
+      "attributes": {
+       "address": "6rWq9TXFEZsdLAFd5ePBw7q4LwVQvJkK6AkfAskixacA",
+       "name": "JOB / JOB",
+       "reserve_in_usd": "9408.5565",
+       "pool_created_at": "2026-10-27T23:55:17Z",
+       "volume_usd": {
+        "h24": "0.0"
+       },
+       "fdv_usd": "7529970.58934845"
+      }
+     },
+     {
+      "id": "solana_CULF4cT5XpRRiDHc36fCp7vzmndtZ572MfaAtcZR5vDk",
+      "type": "pool",
+      "attributes": {
+       "address": "CULF4cT5XpRRiDHc36fCp7vzmndtZ572MfaAtcZR5vDk",
+       "name": "DWH / JOB",
+       "reserve_in_usd": "2637.2107",
+       "pool_created_at": "2026-11-05T14:08:22Z",
+       "volume_usd": {
+        "h24": "0.0"
+       },
+       "fdv_usd": "4695183.31425984"
+      }
+     },
+     {
+      "id": "solana_EztZpbs2C3up6ohj6XkM9oVGY8KiPiKwUME9jQqRR43C",
+      "type": "pool",
+      "attributes": {
+       "address": "EztZpbs2C3up6ohj6XkM9oVGY8KiPiKwUME9jQqRR43C",
+       "name": "Puppy / JOB",
+       "reserve_in_usd": "2634.7057",
+       "pool_created_at": "2026-11-05T14:12:53Z",
+       "volume_usd": {
+        "h24": "0.0"
+       },
+       "fdv_usd": "4699545.32420973"
+      }
+     },
+     {
+      "id": "solana_GDKUcB68w4154akJwsYBrh1bz2yNv7NEvzkdXj2WKyvS",
+      "type": "pool",
+      "attributes": {
+       "address": "GDKUcB68w4154akJwsYBrh1bz2yNv7NEvzkdXj2WKyvS",
+       "name": "JOBLESS / JOB",
+       "reserve_in_usd": "1793.9963",
+       "pool_created_at": "2026-11-05T09:05:49Z",
+       "volume_usd": {
+        "h24": "0.0"
+       },
+       "fdv_usd": "3416773.58630579"
+      }
+     },
+     {
+      "id": "solana_FELQQMh5USiaSGKWBxqLb3iFY6q7Sh8c3fE9io26JdTC",
+      "type": "pool",
+      "attributes": {
+       "address": "FELQQMh5USiaSGKWBxqLb3iFY6q7Sh8c3fE9io26JdTC",
+       "name": "JOB / JOB",
+       "reserve_in_usd": "1567.4874",
+       "pool_created_at": "2026-11-30T16:27:37Z",
+       "volume_usd": {
+        "h24": "0.0"
+       },
+       "fdv_usd": "2077105.08240693"
+      }
+     },
+     {
+      "id": "solana_EnYEM9YCBV3fLDbb4kYkEMWDdSgz6vfC5BLducncBnAN",
+      "type": "pool",
+      "attributes": {
+       "address": "EnYEM9YCBV3fLDbb4kYkEMWDdSgz6vfC5BLducncBnAN",
+       "name": "JOB2 / JOB",
+       "reserve_in_usd": "1501.34",
+       "pool_created_at": "2026-11-30T16:15:24Z",
+       "volume_usd": {
+        "h24": "0.0"
+       },
+       "fdv_usd": "2072313.27306533"
+      }
+     }
+    ]
+   },
+   "info": {
+    "data": {
+     "id": "solana_9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump",
+     "type": "token_info",
+     "attributes": {
+      "address": "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump",
+      "name": "DogWifJob",
+      "symbol": "JOB",
+      "image_url": "https://coin-images.coingecko.com/coins/images/102179816/large/dogwifjob.jpg?1793164905",
+      "coingecko_coin_id": "dogwifjob",
+      "mint_authority": "no",
+      "freeze_authority": "no",
+      "holders": {
+       "count": 2880,
+       "distribution_percentage": {
+        "top_10": "11.4784",
+        "11_20": "4.7651",
+        "21_40": "8.3191",
+        "rest": "75.4374"
+       },
+       "last_updated": "2026-12-14T03:02:46Z"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "soots",
+   "label": "Brand new, tiny pool",
+   "blurb": "SOOTS \u2014 minutes old when captured, about $1.2k in its only pool.",
+   "mint": "3y9qiH7HPzuFthAvP3hp971JviGRqaeGchkTvZdRpump",
+   "fetched_at": "2026-12-14T03:05:16Z",
+   "token": {
+    "data": {
+     "id": "solana_3y9qiH7HPzuFthAvP3hp971JviGRqaeGchkTvZdRpump",
+     "type": "token",
+     "attributes": {
+      "address": "3y9qiH7HPzuFthAvP3hp971JviGRqaeGchkTvZdRpump",
+      "name": "Suits",
+      "symbol": "SOOTS",
+      "decimals": 6,
+      "image_url": "https://assets.geckoterminal.com/wm0twa2e4oytstyu94uywb9v7vz9",
+      "coingecko_coin_id": null,
+      "price_usd": "0.0000007617622721",
+      "fdv_usd": "1523.524544287",
+      "market_cap_usd": null,
+      "total_reserve_in_usd": null,
+      "volume_usd": {
+       "h24": null
+      }
+     }
+    }
+   },
+   "pools": {
+    "data": [
+     {
+      "id": "solana_Cab83xxY6m9Kmi5kaMPtL1bsGmTFTR8K5za7t1AKUoEx",
+      "type": "pool",
+      "attributes": {
+       "address": "Cab83xxY6m9Kmi5kaMPtL1bsGmTFTR8K5za7t1AKUoEx",
+       "name": "SOOTS / SOL",
+       "reserve_in_usd": "1190.3887",
+       "pool_created_at": "2026-12-14T03:04:06Z",
+       "volume_usd": {
+        "h24": "286.3422966789"
+       },
+       "fdv_usd": "2524.51776"
+      }
+     }
+    ]
+   },
+   "info": {
+    "data": {
+     "id": "solana_3y9qiH7HPzuFthAvP3hp971JviGRqaeGchkTvZdRpump",
+     "type": "token_info",
+     "attributes": {
+      "address": "3y9qiH7HPzuFthAvP3hp971JviGRqaeGchkTvZdRpump",
+      "name": "Suits",
+      "symbol": "SOOTS",
+      "image_url": "https://assets.geckoterminal.com/wm0twa2e4oytstyu94uywb9v7vz9",
+      "coingecko_coin_id": null,
+      "mint_authority": null,
+      "freeze_authority": null,
+      "holders": {
+       "count": null,
+       "distribution_percentage": null,
+       "last_updated": null
+      }
+     }
+    }
+   }
+  }
+ ]
+}
